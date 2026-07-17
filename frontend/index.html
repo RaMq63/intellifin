@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntelliFin — Bank Employee Copilot</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">B</div>
+        <div>
+          <div class="brand-name">IntelliFin</div>
+          <div class="brand-sub">Enterprise AI</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="nav-item" data-view="copilot">📊 Dashboard</a>
+        <a class="nav-item" data-view="applications">📄 Loan Applications</a>
+        <a class="nav-item" data-view="policies">📘 Policies</a>
+        <a class="nav-item" data-view="documents">📁 Documents</a>
+        <a class="nav-item" data-view="reports">📈 Reports</a>
+        <a class="nav-item active" data-view="copilot">🤖 AI Copilot</a>
+      </nav>
+      <div class="samples">
+        <div class="samples-title">Demo applications</div>
+        <div id="sampleList"></div>
+      </div>
+      <div class="user">
+        <div class="user-avatar">SA</div>
+        <div>
+          <div class="user-name">Sara Ahmed</div>
+          <div class="user-role">Loan Officer</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <h1>AI Copilot</h1>
+        <div class="topbar-right">
+          <span id="llmBadge" class="badge badge-muted">● checking…</span>
+          <span class="powered">Bank Employee Copilot · Powered by RAG + LLM</span>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Left: analysis -->
+        <section class="col-analysis">
+          <div class="prompt-card">
+            <div class="prompt-avatar">🧑‍💼</div>
+            <div class="prompt-body">
+              <div class="prompt-name">Sara Ahmed <span>Loan Officer</span></div>
+              <div id="promptText" class="prompt-text">Analyze this loan application and check if it complies with bank policy.</div>
+            </div>
+          </div>
+
+          <div id="analysisCard" class="analysis hidden">
+            <div class="analysis-head">
+              <span class="ai-label">🤖 AI Copilot Response</span>
+              <span id="confidence" class="badge badge-green">— Confidence</span>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric-label">RISK LEVEL</div>
+                <div id="riskLevel" class="metric-value">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">RECOMMENDED DECISION</div>
+                <div id="decision" class="metric-value">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">MISSING DOCUMENT</div>
+                <div id="missingDocs" class="metric-value">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">DEBT-TO-INCOME RATIO</div>
+                <div id="dbr" class="metric-value">—</div>
+                <div class="bar"><div id="dbrBar" class="bar-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="policy-row">
+              <div>
+                <div class="metric-label">RELEVANT POLICY</div>
+                <div id="policy" class="policy-name">—</div>
+              </div>
+              <button id="viewSource" class="link-btn">🔗 View Source</button>
+            </div>
+
+            <div id="summaryBox" class="summary"></div>
+
+            <div class="pipeline">
+              <div class="pill pill-ok">✅ OCR <span id="ocrMethod"></span></div>
+              <div class="pill pill-ok">🔎 RAG Search</div>
+              <div class="pill pill-ok">📘 Policy Match</div>
+              <button id="reportPill" class="pill pill-ok pill-btn" title="Download PDF report">🧾 Generate Report ⬇</button>
+            </div>
+          </div>
+
+          <!-- Chat -->
+          <div class="chatbox">
+            <input id="chatInput" type="text" placeholder="Ask AI Copilot anything about this application…" />
+            <button id="chatSend">➤</button>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+        </section>
+
+        <!-- Right: application preview -->
+        <section class="col-preview">
+          <div class="preview">
+            <div class="preview-head">
+              <span>Loan Application Preview</span>
+              <span id="ocrPill" class="badge badge-green">● OCR Active</span>
+            </div>
+            <div class="preview-title">CONSUMER LOAN APPLICATION FORM
+              <div id="ref" class="ref">Ref: —</div>
+            </div>
+            <table class="preview-table" id="previewTable">
+              <tr><td>Applicant Name</td><td><input id="f_name" class="fedit" /></td></tr>
+              <tr><td>National ID</td><td><input id="f_id" class="fedit" /></td></tr>
+              <tr><td>Monthly Income</td><td><input id="f_income" class="fedit" inputmode="numeric" /></td></tr>
+              <tr><td>Loan Amount</td><td><input id="f_loan" class="fedit" inputmode="numeric" /></td></tr>
+              <tr><td>Employment</td><td><input id="f_emp" class="fedit" /></td></tr>
+              <tr id="rowCert"><td>Salary Cert.</td><td>
+                <select id="f_cert" class="fedit">
+                  <option value="true">Provided</option>
+                  <option value="false">[MISSING]</option>
+                </select></td></tr>
+              <tr><td>Credit Score</td><td><input id="f_score" class="fedit" inputmode="numeric" /></td></tr>
+            </table>
+            <div class="preview-actions">
+              <span class="edit-hint">✎ Correct any misread value, then re-run</span>
+              <button id="reanalyzeBtn" class="mini-btn">↻ Update analysis</button>
+            </div>
+          </div>
+
+          <div class="upload">
+            <div class="upload-title">Analyze a document</div>
+            <label class="upload-drop">
+              <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" hidden />
+              <span>📎 Upload PDF / image / text</span>
+            </label>
+            <textarea id="pasteArea" placeholder="…or paste application text here"></textarea>
+            <button id="analyzeBtn" class="primary">Run Copilot Analysis</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Source modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><span id="modalTitle">Policy Source</span><button id="modalClose">✕</button></div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

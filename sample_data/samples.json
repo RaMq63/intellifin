@@ -1,0 +1,22 @@
+[
+  {
+    "id": "LAF-2024-09871",
+    "label": "Mohammed Al-Rashidi — Consumer Loan",
+    "text": "CONSUMER LOAN APPLICATION FORM\nRef: LAF-2024-09871\nApplicant Name: Mohammed Al-Rashidi\nNational ID: 1098XXXXX\nMonthly Income: SAR 18,500\nLoan Amount: SAR 120,000\nEmployment: Saudi Aramco - 6 yrs\nExisting Obligations: SAR 4,000\nSalary Cert: [MISSING]\nCredit Score: 712 (Good)\n"
+  },
+  {
+    "id": "LAF-2024-10233",
+    "label": "Sara Al-Otaibi — Low Risk / Approve",
+    "text": "CONSUMER LOAN APPLICATION FORM\nRef: LAF-2024-10233\nApplicant Name: Sara Al-Otaibi\nNational ID: 1055XXXXX\nMonthly Income: SAR 22,000\nLoan Amount: SAR 90,000\nEmployment: Ministry of Health - 8 yrs\nExisting Obligations: SAR 1,500\nSalary Cert: Provided (dated 2026-06-20)\nCredit Score: 765 (Good)\n"
+  },
+  {
+    "id": "LAF-2024-10466",
+    "label": "Khalid Al-Harbi — High Risk / Reject",
+    "text": "CONSUMER LOAN APPLICATION FORM\nRef: LAF-2024-10466\nApplicant Name: Khalid Al-Harbi\nNational ID: 1077XXXXX\nMonthly Income: SAR 9,000\nLoan Amount: SAR 160,000\nEmployment: Retail Co - 2 yrs\nExisting Obligations: SAR 3,200\nSalary Cert: Provided\nCredit Score: 612 (Poor)\n"
+  },
+  {
+    "id": "LAF-2024-10788",
+    "label": "نموذج عربي — نورة القحطاني",
+    "text": "نموذج طلب تمويل استهلاكي\nالرقم المرجعي: LAF-2024-10788\nاسم المتقدم: نورة القحطاني\nرقم الهوية: 1066543210\nالدخل الشهري: 25000 ريال\nمبلغ التمويل: 150000 ريال\nجهة العمل: وزارة المالية - 10 سنوات\nالالتزامات الشهرية: 2000 ريال\nشهادة الراتب: موجودة\nالتقييم الائتماني: 740\n"
+  }
+]

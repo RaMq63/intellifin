@@ -1,0 +1,11 @@
+# Core (required)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+reportlab>=4.0            # PDF credit-decision report
+certifi>=2024.0          # CA certs for HTTPS calls to LLM APIs (macOS fix)
+
+# OCR (recommended)
+pdfplumber>=0.11          # real text extraction from PDFs (no system binary needed)
+pytesseract>=0.3.10       # scanned-image OCR — needs the `tesseract` binary:
+Pillow>=10.0              #   macOS:  brew install tesseract tesseract-lang
