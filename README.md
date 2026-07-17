@@ -15,15 +15,27 @@ ratio, missing documents, and a policy-cited explanation.
 | **Decision support** | Rule engine → risk tier, decision, DBR, missing docs, confidence — all traceable to a policy section |
 | **UI** | Dashboard matching the pitch mockup: application preview, AI response cards, grounded chat |
 
-## Run it (2 commands)
+## Run it
 
+Requires **Python 3.10+**.
+
+**macOS / Linux:**
 ```bash
 cd intellifin
 ./run.sh
 ```
 
-Then open **http://localhost:8000**. A demo application loads automatically; try the three
-sample applicants in the sidebar (low / medium / high risk), upload a document, or paste text.
+**Windows:**
+```bat
+cd intellifin
+run.bat
+```
+
+Then open **http://localhost:8000**. A demo application loads automatically; try the
+sample applicants in the sidebar (low / medium / high risk / Arabic), upload a document,
+or paste text.
+
+> If `./run.sh` says "permission denied" on macOS/Linux, run `chmod +x run.sh` once first.
 
 ### Optional: real GenAI answers
 The app works fully offline. To switch the summaries + chat to a real LLM:
